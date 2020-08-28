@@ -16,8 +16,8 @@ As the display has no grids, you need drive all segments individually, 4x MAX692
 **TPIC6B595**
 These chips take a serial input (SPI) of 1 byte (8 bits) and then output those digital bits onto 8 pins. You can chain them together so putting three in a row with the serial output of one plugged into the serial input of another to make 3 x 8 = 24 digital outputs. You can chain pretty much as many as you want. This makes it easy to control a lot of outputs like LEDs from only 3 digital microcontroller pins.
 
-https://github.com/infomaniac50/Arduino-TPIC6B595
-http://tok.hakynda.com/article/detail/84/tpic6b595-power-logic-8-bit-sift-register
+* https://github.com/infomaniac50/Arduino-TPIC6B595
+* http://tok.hakynda.com/article/detail/84/tpic6b595-power-logic-8-bit-sift-register
 
 **25-8-2020:** The PCB design for the VFD7938 display is currently in production at JLCPCB, after testing of the PCB the Gerber files will be made available so you can roll your own.
 
