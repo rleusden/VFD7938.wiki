@@ -2,6 +2,8 @@
 
 The VFD7938 VFD display is sold on AliExpress, with the attached pcb the display is a gimmick, no actual use, light show only. Every segment of the VFD is break out to a pin, total is 72 pins. In this project will be pcb with drivers TPIC6B595 (9x) and the Arduino code to operate the display.
 
+**25-8-2020:** The PCB design for the VFD7938 display is currently in production at JLCPCB, after testing of the PCB the Gerber files will be made available so you can roll your own.
+
 **Design considerations:** 
 
 VFD's work with high voltages up to 50V on the Anodes and Grids. Several companies make VFD driver ic's:
@@ -14,11 +16,19 @@ VFD's work with high voltages up to 50V on the Anodes and Grids. Several compani
 As the display has no grids, you need drive all segments individually, 4x MAX6921 would do the trick. They do however not come in hobbyist friendly packages and can be hard to obtain. With a price around 6 Euro from reputable resellers like Farnell, RS, Mouser, Digikey it's not a cheap solution also. The TPIC6B595 is available in DIP package, and with a price around 1.5 Euro a lot more affordable, that's why this IC was used. In the Arduino Community there are several projects with the TPIC6B595 and code which will speedup development for this project.
 
 **TPIC6B595**
+
 These chips take a serial input (SPI) of 1 byte (8 bits) and then output those digital bits onto 8 pins. You can chain them together so putting three in a row with the serial output of one plugged into the serial input of another to make 3 x 8 = 24 digital outputs. You can chain pretty much as many as you want. This makes it easy to control a lot of outputs like LEDs from only 3 digital microcontroller pins.
 
 * https://github.com/infomaniac50/Arduino-TPIC6B595
 * http://tok.hakynda.com/article/detail/84/tpic6b595-power-logic-8-bit-sift-register
 
-**25-8-2020:** The PCB design for the VFD7938 display is currently in production at JLCPCB, after testing of the PCB the Gerber files will be made available so you can roll your own.
+**Power Supply**
 
+The display came with a small transformer, input 220V, output 28V & 5V. In Europe since 2005 the mains voltage is 230V, so the output voltages will be a bit higher. 
 
+![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_Transformer.png?raw=true)
+
+The 5V output for the heater of the VFD is too high, you can see it glowing red which will shorten the lifespan of the VFD.
+A series resistor of 10 Ohm 2W is therefore highly recommended. To avoid random segments being turned-on during powerup the Arduino will switch the anode voltage (V++) after the shift-registers have been initialized. As the power supply has only a few components, I have not designed a PCB for it.
+
+![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_PowerSupply.png?raw=true)
