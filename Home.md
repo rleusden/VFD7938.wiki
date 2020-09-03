@@ -23,6 +23,8 @@ Another use for this PCB could be as a big I/O expander with 72 outputs, the TPI
 
 These chips take a serial input (SPI) of 1 byte (8 bits) and then output those digital bits onto 8 pins. You can chain them together so putting three in a row with the serial output of one plugged into the serial input of another to make 3 x 8 = 24 digital outputs. You can chain pretty much as many as you want. This makes it easy to control a lot of outputs like LEDs from only 3 digital microcontroller pins.
 
+![alt text](https://github.com/rleusden/VFD7938/blob/master/TPIC6B595_Schematic.png?raw=true)
+
 * https://github.com/infomaniac50/Arduino-TPIC6B595
 * http://tok.hakynda.com/article/detail/84/tpic6b595-power-logic-8-bit-sift-register
 
