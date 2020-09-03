@@ -45,4 +45,15 @@ A series resistor of 10 Ohm 2W is therefore highly recommended. To avoid random 
 
 Start with the SMD resistors and capacitors, R73 ~ R81 (10K 0805) and C1 ~ C9 (100nF 1206).
 
-Then the through hole resistors R1 ~ R72
+Then the through hole resistors R1 ~ R72 (10K 1/8W)
+
+The TPIC6B595 U1 ~ U9 and lastly the headers CONN3, CONN5 and CONN6
+
+I didn't use IC sockets for U1 ~ U9, as removing an IC will stress the connections of the VFD display and is not advisable.
+
+Before connecting the display it is wise to test the assembled PCB.
+
+**PCB Testing**
+
+
+ 
