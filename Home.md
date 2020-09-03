@@ -17,7 +17,7 @@ VFD's work with high voltages up to 50V on the Anodes and Grids. Several compani
 
 As the display has no grids, you need drive all segments individually, 4x MAX6921 would do the trick. They do however not come in hobbyist friendly packages and can be hard to obtain. With a price around 6 Euro from reputable resellers like Farnell, RS, Mouser, Digikey it's not a cheap solution also. The TPIC6B595 is available in DIP package, and with a price around 1.5 Euro a lot more affordable, that's why this IC was used. In the Arduino Community there are several projects with the TPIC6B595 and code which will speedup development for this project.
 
-Another use for this PCB could be as a big I/O expander with 72 outputs, the TPIC6B595 could also be used to drive leds, lamps, relays and small motors. When used with relays and small motors the pull-up resistors R1 ~ R72 could be replaced with free wheeling diodes.
+Another use for this PCB could be as a big I/O expander with 72 outputs, the TPIC6B595 could also be used to drive leds, lamps, relays and small motors. When used with relays and small motors the pull-up resistors R1 ~ R72 should be replaced with free wheeling diodes.
 
 **TPIC6B595**
 
