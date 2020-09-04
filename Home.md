@@ -56,7 +56,7 @@ Before connecting the display it is wise to test the assembled PCB.
 
 **PCB Testing**
 
-Speed is important to drive the VFD, the display has two VU meters that should move realistically. As we need to update 9 shift registers continuously it's a good idea to utilize the SPI hardware of the Arduino instead of "bit-banging" pins. Capture the SPI communication with a Logic analyzer shows that it takes 35.5us to update the 9 shift registers,
+As the display has two VU meters that should move realistically, speed is important. We need to update 9 shift registers continuously so it's a good idea to utilize the SPI hardware of the Arduino instead of "bit-banging" pins. Capturing the SPI communication with a Logic analyzer shows that it takes 35.5us to update the 9 shift registers,
 
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_LA_SPI.png?raw=true)
 
