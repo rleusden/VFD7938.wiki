@@ -28,6 +28,8 @@ These chips take a serial input (SPI) of 1 byte (8 bits) and then output those d
 The Arduino outputs the data to the serial input (SER IN) while clocking the shift register clock (SRCK). After the 8th clock, a pulse to the register clock (RCK) transfers the data to the storage registers. If output enable (G) is low, then the VFD segments are turned OFF
 corresponding to the status word with ones being OFF and zeros ON. Notice that this is inverted behaviour compared when leds are used.
 
+![alt text](https://github.com/rleusden/VFD7938/blob/master/tpic6b595_timing_diagram.png?raw=true)
+
 As I don't own a SMD reflow oven, I have designed the PCB to use mainly through hole components.
 
 **Power Supply**
