@@ -46,7 +46,7 @@ A series resistor of 10 Ohm 2W is therefore highly recommended. To avoid random 
 
 Start with the SMD resistors and capacitors, R73 ~ R81 (10K 0805) and C1 ~ C9 (100nF 1206).
 
-Then the through hole resistors R1 ~ R72 (10K 1/8W)
+Then the through-hole resistors R1 ~ R72 (10K 1/8W)
 
 The TPIC6B595 U1 ~ U9 and lastly the headers CONN3, CONN5 and CONN6
 
@@ -56,6 +56,9 @@ Before connecting the display it is wise to test the assembled PCB.
 
 **PCB Testing**
 
-Speed is important to drive the VFD, the display has two VU meters that should move realistically. As we need to update 9 Shift registers continuously it's a good idea to utilize the SPI hardware of the Arduino instead of "bit banging" pins.
+Speed is important to drive the VFD, the display has two VU meters that should move realistically. As we need to update 9 shift registers continuously it's a good idea to utilize the SPI hardware of the Arduino instead of "bit-banging" pins. Capture the SPI communication with a Logic analyzer shows that it takes 35.5us to update the 9 shift registers,
+
+![alt text]https://github.com/rleusden/VFD7938/blob/master/VFD7938_LA_SPI.png?raw=true)
+
 
 
