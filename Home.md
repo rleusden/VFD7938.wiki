@@ -18,6 +18,7 @@ VFD's work with high voltages up to 50V on the Anodes and Grids. Several compani
 As the display has no grids, you need drive all segments individually, 4x MAX6921 would do the trick. They do however not come in hobbyist friendly packages and can be hard to obtain. With a price around 6 Euro from reputable resellers like Farnell, RS, Mouser, Digikey it's not a cheap solution also. The TPIC6B595 is available in DIP package, and with a price around 1.5 Euro a lot more affordable, that's why this IC was used. In the Arduino Community there are several projects with the TPIC6B595 and code which will speedup development for this project.
 
 Another use for this PCB could be as a big I/O expander with 72 outputs, the TPIC6B595 could also be used to drive leds, lamps, relays and small motors. When used with relays and small motors the pull-up resistors R1 ~ R72 should be replaced with free wheeling diodes.
+As I don't own a SMD reflow oven, I have designed the PCB to use mainly through hole components.
 
 **TPIC6B595**
 
@@ -29,8 +30,6 @@ The Arduino outputs the data to the serial input (SER IN) while clocking the shi
 corresponding to the status word with ones being OFF and zeros ON. Notice that this is inverted behaviour compared when leds are used.
 
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/tpic6b595_timing_diagram.png?raw=true)
-
-As I don't own a SMD reflow oven, I have designed the PCB to use mainly through hole components.
 
 **Power Supply**
 
@@ -57,5 +56,41 @@ Before connecting the display it is wise to test the assembled PCB.
 
 **PCB Testing**
 
+Speed is important to drive the VFD, the display has two VU meters that should move realistically. As we need to update 9 Shift registers continuously it's a good idea to utilize the SPI hardware of the Arduino instead of "bit banging" pins.
+
+`/* VFD7938  test`
+`Arduino   VFD7938`
+`Pro Mini  PCB`
+
+`Pin 10    RCK`
+`Pin 11    SER IN`
+`Pin 13   SRCK */`
+
+`#include <SPI.h>`
+
+`byte ssPin = 10;`
+
+`byte messageArray[] = {`
+ `0,0,0,0,0,0,0,0,0,                  // ALL_ON`
+ `255,255,255,255,255,255,255,255,255 // ALL_OFF`
+`};`
+
+`void setup(){`
+ `SPI.begin();`
+ `}`
+`void loop(){`
+`for (x=0; x<9; x=x+1){`
+   `digitalWrite (ssPin, LOW);`
+   `SPI.transfer (messageArray[x]);`
+   `digitalWrite (ssPin, HIGH);`
+ `}`
+ `delay (750);`
+ `for (x=0; x<9; x=x+1){`
+   `digitalWrite (ssPin, LOW);`
+   `SPI.transfer (messageArray[x+9]);`
+   `digitalWrite (ssPin, HIGH);`
+ `}`
+ `delay (750);  `
+`}`
 
  
