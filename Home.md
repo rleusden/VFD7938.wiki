@@ -60,7 +60,7 @@ Speed is important to drive the VFD, the display has two VU meters that should m
 
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_LA_SPI.png?raw=true)
 
-I have used an Arduino Pro Mini (5V 16Mhz) for testing. Load the [VFD7938_PCB_Test.ino (https://github.com/rleusden/VFD7938/blob/master/VFD7938_PCB_Test.ino) Arduino sketch for testing.
+I have used an Arduino Pro Mini (5V 16Mhz) for testing. Load the [VFD7938_PCB_Test.ino (https://github.com/rleusden/VFD7938/blob/master/VFD7938_PCB_Test.ino)] Arduino sketch for testing.
 
 | Arduino Pro Mini | VFD7938 PCB     |
 | ---------------- | --------------- |
