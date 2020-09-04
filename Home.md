@@ -58,39 +58,39 @@ Before connecting the display it is wise to test the assembled PCB.
 
 Speed is important to drive the VFD, the display has two VU meters that should move realistically. As we need to update 9 Shift registers continuously it's a good idea to utilize the SPI hardware of the Arduino instead of "bit banging" pins.
 
-`/* VFD7938  test`
-`Arduino   VFD7938`
-`Pro Mini  PCB`
+/* VFD7938  test
 
-`Pin 10    RCK`
-`Pin 11    SER IN`
-`Pin 13   SRCK */`
+Arduino   VFD7938
+Pro Mini  PCB
 
-`#include <SPI.h>`
+Pin 10    RCK
+Pin 11    SER IN
+Pin 13   SRCK */
 
-`byte ssPin = 10;`
+#include <SPI.h>
 
-`byte messageArray[] = {`
- `0,0,0,0,0,0,0,0,0,                  // ALL_ON`
- `255,255,255,255,255,255,255,255,255 // ALL_OFF`
-`};`
+byte ssPin = 10;
 
-`void setup(){`
- `SPI.begin();`
- `}`
-`void loop(){`
-`for (x=0; x<9; x=x+1){`
-   `digitalWrite (ssPin, LOW);`
-   `SPI.transfer (messageArray[x]);`
-   `digitalWrite (ssPin, HIGH);`
- `}`
- `delay (750);`
- `for (x=0; x<9; x=x+1){`
-   `digitalWrite (ssPin, LOW);`
-   `SPI.transfer (messageArray[x+9]);`
-   `digitalWrite (ssPin, HIGH);`
- `}`
- `delay (750);  `
-`}`
+byte messageArray[] = {
+ 0,0,0,0,0,0,0,0,0,                  // ALL_ON
+ 255,255,255,255,255,255,255,255,255 // ALL_OFF
+};
 
+void setup(){
+ SPI.begin();
+ }
+void loop(){
+for (x=0; x<9; x=x+1){
+   digitalWrite (ssPin, LOW);
+   SPI.transfer (messageArray[x]);
+   digitalWrite (ssPin, HIGH);
+ }
+ delay (750);
+ for (x=0; x<9; x=x+1){
+   digitalWrite (ssPin, LOW);
+   SPI.transfer (messageArray[x+9]);
+   digitalWrite (ssPin, HIGH);
+ }
+ delay (750);  
+}
  
