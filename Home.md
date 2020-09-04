@@ -58,39 +58,4 @@ Before connecting the display it is wise to test the assembled PCB.
 
 Speed is important to drive the VFD, the display has two VU meters that should move realistically. As we need to update 9 Shift registers continuously it's a good idea to utilize the SPI hardware of the Arduino instead of "bit banging" pins.
 
-/* VFD7938  test
 
-Arduino   VFD7938
-Pro Mini  PCB
-
-Pin 10    RCK
-Pin 11    SER IN
-Pin 13   SRCK */
-
-#include <SPI.h>
-
-byte ssPin = 10;
-
-byte messageArray[] = {
- 0,0,0,0,0,0,0,0,0,                  // ALL_ON
- 255,255,255,255,255,255,255,255,255 // ALL_OFF
-};
-
-void setup(){
- SPI.begin();
- }
-void loop(){
-for (x=0; x<9; x=x+1){
-   digitalWrite (ssPin, LOW);
-   SPI.transfer (messageArray[x]);
-   digitalWrite (ssPin, HIGH);
- }
- delay (750);
- for (x=0; x<9; x=x+1){
-   digitalWrite (ssPin, LOW);
-   SPI.transfer (messageArray[x+9]);
-   digitalWrite (ssPin, HIGH);
- }
- delay (750);  
-}
- 
