@@ -2,6 +2,8 @@
 
 The VFD7938 VFD display is sold on AliExpress, with the attached pcb the display is a gimmick, no actual use, light show only. Every segment of the VFD is break out to a pin, total is 72 pins. In this project will be pcb with drivers TPIC6B595 (9x) and the Arduino code to operate the display.
 
+**7-9-2020:** Assembly and testing has finished, the PCB with the display works ! Now it's time to start coding and write some useful software for this display .
+
 **3-9-2020:** The PCB has arrived, I will start assembly soon.
 
 **25-8-2020:** The PCB design for the VFD7938 display is currently in production at JLCPCB, after testing of the PCB the Gerber files will be made available so you can roll your own.
@@ -71,4 +73,6 @@ I have used an Arduino Pro Mini (5V 16Mhz) for testing. Load the [VFD7938_PCB_Te
 | Pin 13           | SRCK            | 
 | +5V              | +5V             |
 | GND              | GND             | 
-| GND              | G               | 
+| GND              | G               |  
+
+Use a led with a 1K series resistor, connect the anode to +5V and check if the led is blinking on every output.
