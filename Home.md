@@ -42,9 +42,13 @@ The display came with a small transformer, input 220V, output 28V & 5V. In Europ
 The 5V output for the heater of the VFD is too high, you can see it glowing red which will shorten the lifespan of the VFD.
 A series resistor of 10 Ohm 2W is therefore highly recommended. To avoid random segments being turned-on during powerup the Arduino will switch the anode voltage (V++) after the shift-registers have been initialized. As the power supply has only a few components, I have not designed a PCB for it. The transistors are not critical and can be replaced but need to have a Vceo rating of at least 45V.
 
+![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_PowerSupply.png?raw=true)
+
 During testing I found that some ghosting effect occurs with this power-supply, it will have to be redesigned in the future. It's mainly related to the fact that the VFD filament heating should be center tapped.
 
-![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_PowerSupply.png?raw=true)
+![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD_Ghosting.png?raw=true)
+
+Source: http://www.noritake-itron.com/SubPages/ApplicNotesE/vfdoperapn.htm
 
 **PCB Assembly**
 
