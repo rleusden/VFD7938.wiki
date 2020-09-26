@@ -44,7 +44,7 @@ A series resistor of 10 Ohm 2W is therefore highly recommended. To avoid random 
 
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_PowerSupply.png?raw=true)
 
-During testing I found that some ghosting effect occurs with this power-supply, it will have to be redesigned in the future. It's mainly related to the fact that the VFD filament heating should be center tapped.
+During testing, I found that some ghosting effect occurs with this power supply. It's mainly related to the fact that the VFD filament heating should be center tapped.
 
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD_Ghosting.png?raw=true)
 
