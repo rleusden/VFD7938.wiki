@@ -50,6 +50,8 @@ During testing I found that some ghosting effect occurs with this power-supply, 
 
 Source: http://www.noritake-itron.com/SubPages/ApplicNotesE/vfdoperapn.htm
 
+I have decided to rewind the transformer because of this issue, also the 28Vac after rectification is too high for a static display. It's obvious the AliExpress seller just put some surplus things together which work more or less but are not optimal.
+
 **PCB Assembly**
 
 Start with the SMD resistors and capacitors, R73 ~ R81 (10K 0805) and C1 ~ C9 (100nF 1206).
