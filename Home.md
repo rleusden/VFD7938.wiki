@@ -52,13 +52,9 @@ Source: http://www.noritake-itron.com/SubPages/ApplicNotesE/vfdoperapn.htm
 
 **Rewinding the transformer**
 
-I have decided to rewind the transformer because of this issue, also the 28Vac after rectification is too high for a static display. It's obvious the AliExpress seller just put some surplus things together which work more or less but are not optimal.
+I have decided to rewind the transformer because of this issue, also the 28Vac after rectification is too high for a static display. It's obvious the AliExpress seller just put some surplus things together which work more or less but are not optimal. It's a small transformer, and disassembly is straight forward. I didn't count the number of windings, I cut the wire of the 28V winding in half and wound it back. Same for the 5V winding were I made an additional connection in the middle.
 
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_Transformer_Rewind.png?raw=true)
-
-It's a small transformer, and disassembly is straight forward. I didn't count the number of windings, I cut the wire of the 28V winding in half and wound it back. Same for the 5V winding were I made an additional connection in the middle.
-
-![alt text](https://github.com/rleusden/VFD7938/blob/master/VFD7938_PowerSupply_V2.png?raw=true)
 
 **PCB Assembly**
 
