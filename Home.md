@@ -1,8 +1,10 @@
 **Welcome to the VFD7938 wiki!**
 
-The VFD7938 VFD display is sold on AliExpress, with the attached pcb the display is a gimmick, no actual use, light show only. Every segment of the VFD is break out to a pin, total is 72 pins. In this project will be pcb with drivers TPIC6B595 (9x) and the Arduino code to operate the display.
+The VFD7938 VFD display is sold on AliExpress, with the attached PCB the display is a gimmick, no actual use, light show only. Every segment of the VFD breaks out into a pin, total is 72 pins. This project will be PCB with drivers TPIC6B595 (9x) and the Arduino code to operate the display.
 
-**7-9-2020:** Assembly and testing has finished, the PCB with the display works ! Now it's time to start coding and write some useful software for this display .
+**20-9-2020:** Rewinding of the transformer and redesign of the power supply is finished.
+
+**7-9-2020:** Assembly and testing have been finished, the PCB with the display works! Now it's time to start coding and write some useful software for this display.
 
 **3-9-2020:** The PCB has arrived, I will start assembly soon.
 
@@ -17,10 +19,10 @@ VFD's work with high voltages up to 50V on the Anodes and Grids. Several compani
 * MAX6921 serial	  VFD controller IC, 20 outputs
 * UDN6118 parallel  VFD driver IC,     8 outputs
 
-As the display has no grids, you need drive all segments individually, 4x MAX6921 would do the trick. They do however not come in hobbyist friendly packages and can be hard to obtain. With a price around 6 Euro from reputable resellers like Farnell, RS, Mouser, Digikey it's not a cheap solution also. The TPIC6B595 is available in DIP package, and with a price around 1.5 Euro a lot more affordable, that's why this IC was used. In the Arduino Community there are several projects with the TPIC6B595 and code which will speedup development for this project.
+As the display has no grids, you need to drive all segments individually, 4x MAX6921 would do the trick. They do however not come in hobbyist-friendly packages and can be hard to obtain. With a price of around 6 Euro from reputable resellers like Farnell, RS, Mouser, Digikey it's not a cheap solution also. The TPIC6B595 is available in DIP package, and with a price around 1.5 Euro a lot more affordable, that's why this IC was used. In the Arduino Community, there are several projects with the TPIC6B595 and code which will speed up development for this project.
 
-Another use for this PCB could be as a big I/O expander with 72 outputs, the TPIC6B595 could also be used to drive leds, lamps, relays and small motors. When used with relays and small motors the pull-up resistors R1 ~ R72 should be replaced with free wheeling diodes.
-As I don't own a SMD reflow oven, I have designed the PCB to use mainly through hole components.
+Another use for this PCB could be as a big I/O expander with 72 outputs, the TPIC6B595 could also be used to drive LEDs, lamps, relays, and small motors. When used with relays and small motors the pull-up resistors R1 ~ R72 should be replaced with freewheeling diodes.
+As I don't own an SMD reflow oven, I have designed the PCB to use mainly through-hole components.
 
 **TPIC6B595**
 
@@ -29,7 +31,7 @@ These chips take a serial input (SPI) of 1 byte (8 bits) and then output those d
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/TPIC6B595_Schematic.png?raw=true)
 
 The Arduino outputs the data to the serial input (SER IN) while clocking the shift register clock (SRCK). After the 8th clock, a pulse to the register clock (RCK) transfers the data to the storage registers. If output enable (G) is low, then the VFD segments are turned OFF
-corresponding to the status word with ones being OFF and zeros ON. Notice that this is inverted behaviour compared when leds are used.
+corresponding to the status word with ones being OFF and zeros ON. Notice that this is inverted behavior compared when LEDs are used.
 
 ![alt text](https://github.com/rleusden/VFD7938/blob/master/tpic6b595_timing_diagram.png?raw=true)
 
